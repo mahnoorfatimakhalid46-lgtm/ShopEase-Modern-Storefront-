@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopEase — Everyday objects, made to be kept.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#">ShopEase<span>®</span></a>
+  <button id="hamburger" class="hamburger" aria-label="Toggle menu">☰</button>
+  <nav id="nav-menu">
+    <a href="#shop">Shop all</a>
+    <a href="#categories">Categories</a>
+    <a href="#story">Our story</a>
+  </nav>
+  <button id="open-cart">Bag (<span id="count">0</span>)</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="intro">
+      <p class="eyebrow">NEW SEASON · THE QUIET EDIT</p>
+      <h1>Everyday objects,<br>made to be kept.</h1>
+      <p>A considered selection of home and carry goods. Small batches, honest materials, and prices that respect your time.</p>
+      <a class="button" href="#shop">Shop the collection ↗</a>
+      <a class="link" href="#categories">Browse categories</a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=1200&q=85" alt="Ceramic homeware on a table">
+  </section>
+
+  <section id="categories" class="section">
+    <p class="eyebrow">FIND YOUR EVERYDAY</p>
+    <h2>Shop by category</h2>
+    <div class="categories">
+      <button data-category="Home">Home</button>
+      <button data-category="Carry">Carry</button>
+      <button data-category="Objects">Objects</button>
+      <button data-category="All" class="active">All pieces</button>
+    </div>
+  </section>
+
+  <section id="shop" class="section shop">
+    <p class="eyebrow">THE CURRENT SELECTION</p>
+    <h2>Featured this week</h2>
+    <p>Hand-picked and in stock</p>
+    <div class="tools">
+      <input id="search" placeholder="Search pieces..." aria-label="Search pieces">
+      <select id="sort" aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+    <div id="products" class="products"></div>
+    <p id="empty" hidden>No pieces found. Try another search.</p>
+  </section>
+
+  <section id="story" class="story">
+    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Warm, minimal home interior">
+    <div>
+      <p class="eyebrow">LESS, BUT BETTER</p>
+      <h2>Good things earn<br>their place.</h2>
+      <p>We believe the objects around us should feel good to use, last a long time, and make the everyday a little more considered.</p>
+      <a class="button" href="#shop">Find your everyday ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="#">ShopEase®</a>
+  <p>Everyday objects, made to be kept.</p>
+  <small>© <span id="year"></span> ShopEase Studio. Demo storefront.</small>
+</footer>
+
+<!-- Cart Drawer -->
+<aside id="cart" class="cart">
+  <button id="close-cart" class="close">× Close</button>
+  <h2>Your bag</h2>
+  <div id="cart-items"></div>
+  <div class="cart-summary">
+    <p>Subtotal: <strong id="subtotal">$0.00</strong></p>
+    <button id="checkout-btn" class="checkout-button">Proceed to Checkout</button>
+  </div>
+  <p class="note">Demo only: checkout and real payments are connected via local storage.</p>
+</aside>
+
+<!-- Simple Checkout Modal -->
+<div id="checkout-modal" class="modal" hidden>
+  <div class="modal-content">
+    <h3>Quick Checkout</h3>
+    <form id="checkout-form">
+      <label>Full Name<input type="text" required placeholder="Mahnoor Khalid"></label>
+      <label>Shipping Address<input type="text" required placeholder="House 12, Bahawalpur"></label>
+      <div class="modal-actions">
+        <button type="submit" class="button">Place Order</button>
+        <button type="button" id="close-modal" class="link-btn">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
